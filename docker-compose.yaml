@@ -1,0 +1,23 @@
+name: "RemindersTGBot"
+version: "3.7"
+services:
+  reminder:
+    build: reminders
+    ports:
+      - "9000:9000"
+    environment:
+      PORT: 5432
+      HOST: "db"
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: 1
+      POSTGRES_DB: postgres
+
+  db:
+    image: postgres
+    restart: always
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: 1
+      POSTGRES_DB: postgres
